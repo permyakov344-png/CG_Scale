@@ -42,10 +42,15 @@ X1, X2, X3 — геометрия опор (точки крепления), за
 
 ```
 arduino-cli compile --fqbn esp32:esp32:esp32 "C:\Users\user\Documents\Arduino\sketch_CG"
-arduino-cli upload  --fqbn esp32:esp32:esp32 -p COM21 "C:\Users\user\Documents\Arduino\sketch_CG"
+arduino-cli upload  --fqbn esp32:esp32:esp32 -p COM20 "C:\Users\user\Documents\Arduino\sketch_CG"
 ```
 
-После прошивки — `read_com.ps1` (Temp\opencode): в логе должны быть
+Порт смотреть в `arduino-cli board list`: 25.12.2026 плата определяется как
+`USB-SERIAL CH340 (COM20)` (раньше была COM21).
+
+После прошивки — `tools\read_com.ps1` (копия в `%TEMP%\opencode`): скрипт
+сбрасывает плату по RTS и читает COM-порт на 115200, лог пишет в
+`%TEMP%\opencode\read_com.log`. В логе должны быть
 `BOOT OK / TARE OK / TFT OK / WIFI OK`, три датчика и геометрия X1/X2/X3.
 
 Бэкапы `.ino` — в `C:\Users\user\Documents\Arduino\sketch_CG_backups\`
@@ -130,7 +135,7 @@ python tools\preview_variants.py
 | v6.20–v6.30 | 26.10.2026 | Плавная дуга без мигания, 18 вариантов (9 светлых + 9 тёмных) |
 | v6.40 | 02.11.2026 | Финальные 10 экранов, приборные шкалы масса/ЦТ, исправлена тема тёмных |
 
-Текущая прошивка — **v6.40**, прошита на COM21 02.11.2026.
+Текущая прошивка — **v6.40**, перепрошита на COM20 25.12.2026 (до этого COM21 02.11.2026).
 
 ## Автосохранение в GitHub
 
@@ -203,6 +208,7 @@ ESP32 core и библиотеки Adafruit GFX + Adafruit ST7789. Путь в �
 - `docs/screens/` — фото экрана и железа, `demo.gif` для README.
 - `tools/make_gallery.py` — пересборка `demo.gif` из `docs/screens/`.
 - `tools/preview_variants.py` — предпросмотр 10 экранов главного экрана в PNG (без железа).
+- `tools/read_com.ps1` — чтение лога загрузки с COM-порта (RTS-сброс, 115200).
 - `tools/weekly-backup.ps1` — еженедельный commit + pull + push.
 - `tools/sync-now.cmd` — то же самое вручную, двойным кликом.
 - `tools/install-weekly-task.ps1` — установка задачи в Планировщик Windows.
